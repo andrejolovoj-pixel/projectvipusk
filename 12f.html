@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Емодзі за кодом</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #2a0a3a 0%, #0f0a1f 70%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(20, 10, 40, 0.85);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 20px #ff00ff,
+                   0 0 40px #00ffff;
+    }
+
+    .input-field {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 0, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+      outline: none;
+    }
+
+    #emoji {
+      font-size: 8rem;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center p-6">
+  
+  <div class="max-w-lg w-full glass rounded-3xl p-10 text-center">
+    <div class="mb-10">
+      <h1 class="text-4xl font-bold neon-text flex items-center justify-center gap-3">
+        <i class="fa-solid fa-face-smile"></i>
+        ЕМОДЗІ ЗА КОДОМ
+      </h1>
+      <p class="text-pink-400 mt-2">Робота №12</p>
+    </div>
+
+    <div class="space-y-6">
+      <div>
+        <label class="block text-sm mb-3 text-pink-300">Введіть Unicode код емодзі</label>
+        <input type="text" id="code" maxlength="7"
+               class="input-field w-full rounded-2xl px-6 py-5 text-white text-center text-3xl tracking-widest"
+               placeholder="Наприклад: 128512">
+      </div>
+
+      <div class="bg-black/40 rounded-2xl p-8 border border-pink-500/30">
+        <p class="text-pink-300 text-sm mb-4">Результат</p>
+        <div id="emoji" class="text-8xl"></div>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Введіть код (від 5 символів) — наприклад: 128512, 129409, 10084
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("code");
+    const emojiDiv = document.getElementById("emoji");
+
+    input.addEventListener("input", function() {
+      const code = this.value.trim();
+      
+      if (code.length >= 5) {
+        try {
+          emojiDiv.textContent = String.fromCodePoint(parseInt(code));
+        } catch (e) {
+          emojiDiv.textContent = "❌";
+        }
+      } else {
+        emojiDiv.textContent = "";
+      }
+    });
+
+    // Автофокус на поле
+    window.onload = () => input.focus();
+  </script>
+</body>
+</html>

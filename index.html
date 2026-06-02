@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя випускна робота</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #2a0a3a 0%, #0f0a1f 70%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 40px #ff00ff,
+                   0 0 80px #00ffff,
+                   0 0 120px #ff00ff;
+    }
+
+    .tech-button {
+      position: relative;
+      background: rgba(20, 10, 40, 0.85);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tech-button::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.7s;
+      transform: rotate(30deg);
+    }
+
+    .tech-button:hover::before {
+      left: 120%;
+    }
+
+    .tech-button:hover {
+      transform: translateY(-10px) scale(1.05);
+      border-color: #00ffff;
+      box-shadow: 0 0 40px #ff00ff,
+                  0 0 70px #00ffff,
+                  0 30px 60px -15px rgb(0 0 0 / 0.6);
+    }
+
+    .number {
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="text-white pb-24">
+
+  <!-- Фонова сітка -->
+  <div class="fixed inset-0 bg-[linear-gradient(to_right,#6b21a8_1px,transparent_1px),linear-gradient(to_bottom,#6b21a8_1px,transparent_1px)] bg-[size:70px_70px] opacity-10 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-8 pt-12 pb-20 relative z-10">
+    <!-- Заголовок -->
+    <div class="text-center mb-20">
+      <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter glow-text mb-6">
+        МОЯ ВИПУСКНА РОБОТА
+      </h1>
+      <p class="text-pink-400 text-xl md:text-2xl font-medium tracking-[4px]">
+        2026 • ПРОГРАМУВАННЯ • JAVASCRIPT
+      </p>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6" id="buttons">
+      <!-- Кнопки генеруються JS -->
+    </div>
+  </div>
+
+  <!-- Футер -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-black/70 backdrop-blur-md border-t border-pink-500/30 py-6 text-center z-50">
+    <p class="text-pink-300 text-lg">
+      Зробив <span class="font-semibold text-white">Яловий Андрій</span>
+    </p>
+  </footer>
+
+  <script>
+    const files = [
+      "1f.html", "2f.html", "3f.html", "4f.html", "5f.html", "6f.html",
+      "7f.html", "8f.html", "9f.html", "10f.html", "11f.html", "12f.html",
+      "13f.html", "14f.html", "15f.html", "16f.html", "17f.html", "18f.html"
+    ];
+
+    const works = [
+      "Площа та периметр трикутника", "Гра 'Вгадай число'", "Чи більше/менше ваше число за 100?",
+      "Банкомат", "Пропуск на сайт за віком", "Корені квадратного рівняння",
+      "Привітання Слава Україні", "Визначення пори року", "Сума чисел", 
+      "Піднесення до степеня", "Оцінки учня", "Емодзі", "Факторіал",
+      "Таблиця множення", "Сходинки", "Номер букви в алфавіті",
+      "Перевірка на спам", "Аналіз цифр у числі"
+    ];
+
+    const container = document.getElementById('buttons');
+
+    works.forEach((title, index) => {
+      const btn = document.createElement('button');
+      btn.className = `tech-button group w-full min-h-[150px] rounded-3xl p-6 text-left flex flex-col justify-between`;
+      
+      btn.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="number text-5xl font-bold">${index + 1}</span>
+          <i class="fa-solid fa-arrow-right text-cyan-400 group-hover:rotate-45 transition-transform duration-300"></i>
+        </div>
+        <p class="text-lg font-medium leading-tight mt-6">${title}</p>
+      `;
+
+      btn.onclick = () => {
+        window.location.href = files[index];
+      };
+
+      container.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

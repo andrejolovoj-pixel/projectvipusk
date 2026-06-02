@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корені квадратного рівняння</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #2a0a3a 0%, #0f0a1f 70%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(20, 10, 40, 0.85);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 20px #ff00ff,
+                   0 0 40px #00ffff;
+    }
+
+    .input-field {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 0, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+      outline: none;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      transition: all 0.4s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px #ff00ff;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center p-6">
+  
+  <div class="max-w-2xl w-full glass rounded-3xl p-10">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold neon-text">КОРЕНІ КВАДРАТНОГО РІВНЯННЯ</h1>
+      <p class="text-pink-400 mt-2">Робота №6</p>
+      <p class="text-sm text-slate-400 mt-1">ax² + bx + c = 0</p>
+    </div>
+
+    <form id="quadraticForm" class="grid grid-cols-3 gap-6">
+      <div>
+        <label class="block text-sm mb-3 text-pink-300">Коефіцієнт a</label>
+        <input type="number" id="a" step="0.01" required
+               class="input-field w-full rounded-2xl px-6 py-5 text-white text-center text-2xl"
+               placeholder="a">
+      </div>
+      <div>
+        <label class="block text-sm mb-3 text-pink-300">Коефіцієнт b</label>
+        <input type="number" id="b" step="0.01" required
+               class="input-field w-full rounded-2xl px-6 py-5 text-white text-center text-2xl"
+               placeholder="b">
+      </div>
+      <div>
+        <label class="block text-sm mb-3 text-pink-300">Коефіцієнт c</label>
+        <input type="number" id="c" step="0.01" required
+               class="input-field w-full rounded-2xl px-6 py-5 text-white text-center text-2xl"
+               placeholder="c">
+      </div>
+    </form>
+
+    <button type="submit" form="quadraticForm"
+            class="btn w-full mt-8 py-5 rounded-2xl text-xl font-bold text-black">
+      РОЗРАХУВАТИ КОРЕНІ
+    </button>
+
+    <div id="result" class="hidden mt-10">
+      <div class="bg-black/40 rounded-2xl p-8 border border-pink-500/30">
+        <h3 class="text-xl font-semibold mb-4 text-center">Результат</h3>
+        <p id="discriminant" class="text-center text-lg mb-6"></p>
+        <p id="roots" class="text-center text-2xl font-bold leading-relaxed"></p>
+      </div>
+
+      <button onclick="resetForm()" 
+              class="mt-6 w-full py-4 text-pink-300 hover:text-white transition text-lg">
+        Новий розрахунок
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('quadraticForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let a = Number(document.getElementById('a').value);
+      let b = Number(document.getElementById('b').value);
+      let c = Number(document.getElementById('c').value);
+
+      let D = b * b - 4 * a * c;
+      let resultHTML = '';
+      let discText = `Дискримінант D = ${D.toFixed(2)}`;
+
+      document.getElementById('discriminant').innerHTML = discText;
+
+      if (D > 0) {
+        let x1 = (-b + Math.sqrt(D)) / (2 * a);
+        let x2 = (-b - Math.sqrt(D)) / (2 * a);
+        resultHTML = `
+          <span class="text-green-400">Рівняння має 2 корені:</span><br>
+          x₁ = ${x1.toFixed(4)}<br>
+          x₂ = ${x2.toFixed(4)}
+        `;
+      } 
+      else if (D === 0) {
+        let x = -b / (2 * a);
+        resultHTML = `<span class="text-green-400">Рівняння має 1 корінь:</span><br>x = ${x.toFixed(4)}`;
+      } 
+      else {
+        resultHTML = `<span class="text-red-400">Коренів немає (D &lt; 0)</span>`;
+      }
+
+      document.getElementById('roots').innerHTML = resultHTML;
+      document.getElementById('result').classList.remove('hidden');
+    });
+
+    function resetForm() {
+      document.getElementById('quadraticForm').reset();
+      document.getElementById('result').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

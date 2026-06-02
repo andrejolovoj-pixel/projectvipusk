@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визначення пори року</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #2a0a3a 0%, #0f0a1f 70%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(20, 10, 40, 0.85);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 20px #ff00ff,
+                   0 0 40px #00ffff;
+    }
+
+    .season {
+      font-size: 4.5rem;
+      font-weight: bold;
+      transition: all 0.6s;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center p-6">
+  
+  <div class="max-w-lg w-full glass rounded-3xl p-12 text-center">
+    <div class="mb-10">
+      <h1 class="text-4xl font-bold neon-text flex items-center justify-center gap-3">
+        <i class="fa-solid fa-sun"></i>
+        ПОРА РОКУ
+      </h1>
+      <p class="text-pink-400 mt-2">Робота №8</p>
+    </div>
+
+    <div class="my-12">
+      <p class="text-slate-400 text-lg mb-4">Зараз на календарі:</p>
+      <div id="season" class="season"></div>
+      <p id="date" class="text-pink-300 mt-4 text-xl"></p>
+    </div>
+
+    <button onclick="determineSeason()" 
+            class="w-full py-5 rounded-2xl text-xl font-bold bg-gradient-to-r from-pink-500 to-cyan-400 text-black hover:scale-105 transition">
+      ОНОВИТИ ПОРУ РОКУ
+    </button>
+  </div>
+
+  <script>
+    function getCurrentSeason() {
+      const month = new Date().getMonth() + 1;
+
+      if (month === 12 || month === 1 || month === 2) return { name: "Зима", emoji: "❄️" };
+      if (month >= 3 && month <= 5) return { name: "Весна", emoji: "🌸" };
+      if (month >= 6 && month <= 8) return { name: "Літо", emoji: "☀️" };
+      return { name: "Осінь", emoji: "🍂" };
+    }
+
+    function determineSeason() {
+      const seasonInfo = getCurrentSeason();
+      const now = new Date();
+      
+      document.getElementById('season').innerHTML = 
+        `${seasonInfo.emoji} ${seasonInfo.name}`;
+      
+      document.getElementById('date').textContent = 
+        now.toLocaleDateString('uk-UA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    // Автоматичний запуск при завантаженні сторінки
+    window.onload = determineSeason;
+  </script>
+</body>
+</html>

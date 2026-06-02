@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гра "Вгадай число"</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #2a0a3a 0%, #0f0a1f 70%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(20, 10, 40, 0.85);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      box-shadow: 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+
+    .neon-text {
+      text-shadow: 0 0 20px #ff00ff,
+                   0 0 40px #00ffff;
+    }
+
+    .input-field {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 0, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+      outline: none;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      transition: all 0.4s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px #ff00ff;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center p-6">
+  
+  <div class="max-w-lg w-full glass rounded-3xl p-10">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold neon-text">ГРА "ВГАДАЙ ЧИСЛО"</h1>
+      <p class="text-pink-400 mt-2">Робота №2</p>
+    </div>
+
+    <div class="mb-6 text-center">
+      <p class="text-lg">Я загадав число від <span class="text-cyan-400 font-bold">1 до 100</span></p>
+      <p id="attempts" class="text-pink-300 mt-2">Залишилось спроб: <span class="font-bold text-xl">10</span></p>
+    </div>
+
+    <form id="guessForm" class="space-y-6">
+      <input type="number" id="guess" min="1" max="100" required
+             class="input-field w-full rounded-2xl px-6 py-5 text-white text-center text-2xl"
+             placeholder="Введіть ваше число...">
+
+      <button type="submit" 
+              class="btn w-full py-5 rounded-2xl text-xl font-bold text-black">
+        ВГАДАТИ
+      </button>
+    </form>
+
+    <div id="message" class="mt-6 text-center text-xl font-medium min-h-[60px]"></div>
+
+    <button onclick="newGame()" 
+            class="mt-6 w-full py-4 text-pink-300 hover:text-white transition text-lg border border-pink-500/30 rounded-2xl">
+      Нова гра
+    </button>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 10;
+    let gameOver = false;
+
+    const messageEl = document.getElementById('message');
+    const attemptsEl = document.getElementById('attempts');
+
+    function updateAttempts() {
+      attemptsEl.innerHTML = `Залишилось спроб: <span class="font-bold text-xl">${attempts}</span>`;
+    }
+
+    document.getElementById('guessForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (gameOver) return;
+
+      const guess = Number(document.getElementById('guess').value);
+
+      if (!guess || guess < 1 || guess > 100) {
+        messageEl.innerHTML = `<span class="text-red-400">Введіть число від 1 до 100!</span>`;
+        return;
+      }
+
+      attempts--;
+      updateAttempts();
+
+      if (guess === secretNumber) {
+        messageEl.innerHTML = `<span class="text-green-400 text-2xl">🎉 ВІТАЄМО! Ви вгадали число ${secretNumber}!</span>`;
+        gameOver = true;
+      } 
+      else if (attempts === 0) {
+        messageEl.innerHTML = `<span class="text-red-400">Ви програли! Загадане число було ${secretNumber}</span>`;
+        gameOver = true;
+      } 
+      else if (guess < secretNumber) {
+        messageEl.innerHTML = `<span class="text-cyan-400">↑ Число більше</span>`;
+      } 
+      else {
+        messageEl.innerHTML = `<span class="text-pink-400">↓ Число менше</span>`;
+      }
+
+      document.getElementById('guess').value = '';
+      document.getElementById('guess').focus();
+    });
+
+    function newGame() {
+      secretNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 10;
+      gameOver = false;
+      messageEl.textContent = '';
+      updateAttempts();
+      document.getElementById('guess').value = '';
+      document.getElementById('guess').focus();
+    }
+
+    // Ініціалізація
+    updateAttempts();
+  </script>
+</body>
+</html>
